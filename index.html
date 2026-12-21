@@ -4,341 +4,440 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176b52">
-<title>مطبخي | MATBAKHI</title>
+<title>كتشن | KITCHEN</title>
 
 <style>
 :root {
---green:#176b52;
---dark:#104735;
---light:#eaf5ef;
---cream:#fffdf8;
---text:#25332c;
---muted:#78847d;
---border:#e5ebe6;
---red:#c84b4b;
---shadow:0 8px 25px rgba(20,60,40,.08);
+  --green:#176b52;
+  --dark:#104735;
+  --light:#eaf5ef;
+  --cream:#fffdf8;
+  --text:#25332c;
+  --muted:#78847d;
+  --border:#e5ebe6;
+  --red:#c84b4b;
+  --gold:#d98a2b;
+  --shadow:0 8px 25px rgba(20,60,40,.08);
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:var(--cream);
-color:var(--text);
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
 }
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;transition:.2s}
 header{
-height:70px;
-background:white;
-border-bottom:1px solid var(--border);
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 5%;
-position:sticky;
-top:0;
-z-index:20;
+  height:70px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  position:sticky;
+  top:0;
+  z-index:20;
 }
 .brand{
-color:var(--green);
-font-size:25px;
-font-weight:bold;
-text-decoration:none;
+  color:var(--green);
+  font-size:25px;
+  font-weight:bold;
+  text-decoration:none;
 }
 .brand small{
-display:block;
-font-size:10px;
-letter-spacing:3px;
-color:var(--muted);
-text-align:center;
+  display:block;
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-align:center;
 }
 .header-actions{display:flex;gap:10px;align-items:center}
 .icon-btn{
-background:var(--light);
-color:var(--green);
-border:0;
-border-radius:12px;
-padding:10px 14px;
-font-size:21px;
+  background:var(--light);
+  color:var(--green);
+  border:0;
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:21px;
 }
 .primary-btn{
-border:0;
-border-radius:12px;
-padding:12px 18px;
-color:white;
-background:var(--green);
-font-weight:bold;
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  color:white;
+  background:var(--green);
+  font-weight:bold;
 }
 .primary-btn:hover{background:var(--dark)}
 .secondary-btn{
-border:1px solid var(--border);
-background:white;
-border-radius:12px;
-padding:11px 16px;
-color:var(--text);
+  border:1px solid var(--border);
+  background:white;
+  border-radius:12px;
+  padding:11px 16px;
+  color:var(--text);
+}
+.secondary-btn.active-fav{
+  border-color:#d94b62;
+  background:#fff0f3;
+  color:#d94b62;
 }
 main{max-width:1150px;margin:auto;padding:25px 20px 70px}
 .hero{
-background:linear-gradient(120deg,#104735,#238665);
-border-radius:25px;
-padding:42px 35px;
-color:white;
-position:relative;
-overflow:hidden;
+  background:linear-gradient(120deg,#104735,#238665);
+  border-radius:25px;
+  padding:42px 35px;
+  color:white;
+  position:relative;
+  overflow:hidden;
 }
 .hero h1{font-size:34px;margin:0 0 12px}
 .hero p{line-height:1.9;max-width:600px;color:#e5f5eb}
 .hero .primary-btn{background:white;color:var(--green);margin-top:10px}
 .hero-decoration{
-position:absolute;
-left:35px;
-bottom:-30px;
-font-size:130px;
-opacity:.15;
+  position:absolute;
+  left:35px;
+  bottom:-30px;
+  font-size:130px;
+  opacity:.15;
+  pointer-events:none;
 }
+.mood-bar{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:2;
+}
+.mood-toggle{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);
+  color:white;
+  border-radius:12px;
+  padding:9px 14px;
+  font-weight:bold;
+}
+.mood-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mood-stop{
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(16,71,53,.45);
+  color:#e5f5eb;
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:13px;
+}
+.mood-stop.active{
+  background:white;
+  color:var(--green);
+  font-weight:bold;
+}
+.mood-stop:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .section-head{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin:35px 0 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:35px 0 17px;
 }
 .section-head h2{font-size:22px;margin:0}
 .section-head span{color:var(--muted);font-size:13px}
-.search-box{margin-top:22px;display:flex;gap:8px}
+.search-box{margin-top:22px;display:flex;gap:8px;position:relative;z-index:2}
 .search-box input{
-flex:1;
-min-width:0;
-border:0;
-border-radius:13px;
-padding:14px;
-outline:0;
-background:white;
+  flex:1;
+  min-width:0;
+  border:0;
+  border-radius:13px;
+  padding:14px;
+  outline:0;
+  background:white;
+  color:var(--text);
 }
+
+/* قسم الشيف الذكي */
+.ai-box{
+  margin-top:30px;
+  background:linear-gradient(135deg,#f3faf6,#e3f3eb);
+  border:1px solid #cce5d8;
+  border-radius:22px;
+  padding:25px;
+}
+.ai-box h2{margin:0 0 8px;color:var(--dark);display:flex;align-items:center;gap:8px}
+.ai-box p{margin:0 0 15px;color:#4a5e54;font-size:14px;line-height:1.7}
+.ai-input-group{display:flex;gap:10px;flex-wrap:wrap}
+.ai-input-group input{
+  flex:1;
+  min-width:220px;
+  border:1px solid #bcd9ca;
+  border-radius:12px;
+  padding:13px 15px;
+  outline:0;
+  background:white;
+}
+.ai-input-group input:focus{border-color:var(--green)}
+.ai-result{
+  margin-top:18px;
+  background:white;
+  border-radius:15px;
+  padding:18px;
+  border:1px solid var(--border);
+  display:none;
+}
+.ai-result.show{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
 .categories{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:13px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:13px;
 }
 .category{
-background:white;
-border:1px solid var(--border);
-border-radius:17px;
-padding:18px 8px;
-text-align:center;
-transition:.2s;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px 8px;
+  text-align:center;
 }
 .category:hover,.category.active{
-border-color:var(--green);
-background:var(--light);
-transform:translateY(-2px);
+  border-color:var(--green);
+  background:var(--light);
+  transform:translateY(-2px);
 }
 .category .emoji{font-size:30px;display:block;margin-bottom:8px}
 .category strong{font-size:14px}
 .recipes{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
 .recipe-card{
-background:white;
-border:1px solid var(--border);
-border-radius:18px;
-overflow:hidden;
-box-shadow:var(--shadow);
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
 }
 .recipe-image{
-width:100%;
-height:180px;
-object-fit:cover;
-display:block;
-background:var(--light);
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  background:var(--light);
 }
-.recipe-info{padding:15px}
+.recipe-info{
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
 .recipe-info h3{margin:0 0 8px;font-size:17px}
-.recipe-info p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 12px}
-.recipe-meta{display:flex;justify-content:space-between;align-items:center}
+.recipe-info p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+  margin:0 0 15px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  flex:1;
+}
+.recipe-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid #f4f6f4;
+}
 .tag{
-background:var(--light);
-color:var(--green);
-padding:6px 10px;
-border-radius:20px;
-font-size:11px;
+  background:var(--light);
+  color:var(--green);
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
 }
 .heart{
-border:0;background:none;color:#b7bdb9;font-size:23px;
+  border:0;background:none;color:#b7bdb9;font-size:23px;padding:0 5px;
 }
 .heart.saved{color:#d94b62}
 .empty{
-grid-column:1/-1;
-text-align:center;
-padding:35px;
-background:white;
-border-radius:15px;
-color:var(--muted);
+  grid-column:1/-1;
+  text-align:center;
+  padding:40px 20px;
+  background:white;
+  border-radius:15px;
+  color:var(--muted);
+  border:1px dashed var(--border);
 }
 .quick-box{
-margin-top:35px;
-padding:25px;
-background:#fff3df;
-border-radius:20px;
+  margin-top:35px;
+  padding:25px;
+  background:#fff6e6;
+  border:1px solid #f5e2c1;
+  border-radius:20px;
 }
-.quick-box h2{margin-top:0}
-.quick-box p{line-height:1.8}
+.quick-box h2{margin-top:0;color:#8a5314}
+.quick-box p{line-height:1.8;color:#6e4e26}
 .quick-list{display:flex;flex-wrap:wrap;gap:10px}
 .quick-list button{
-border:1px solid #f0d9b4;
-border-radius:12px;
-padding:10px 14px;
-background:white;
+  border:1px solid #edd0a3;
+  border-radius:12px;
+  padding:10px 15px;
+  background:white;
+  font-weight:bold;
+  color:#5c3d16;
 }
+.quick-list button:hover{background:#fff0d6}
 footer{
-background:#103e30;
-color:white;
-text-align:center;
-padding:30px 15px;
-line-height:2;
-font-size:13px;
+  background:#103e30;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  line-height:2;
+  font-size:13px;
+  margin-top:40px;
 }
 .overlay{
-display:none;
-position:fixed;
-inset:0;
-background:#0008;
-z-index:40;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:40;
 }
 .overlay.show{display:block}
 .sidebar{
-position:fixed;
-top:0;
-right:-310px;
-width:290px;
-max-width:85%;
-height:100%;
-overflow-y:auto;
-background:white;
-z-index:50;
-padding:22px;
-transition:.25s;
-box-shadow:var(--shadow);
+  position:fixed;
+  top:0;
+  right:-310px;
+  width:290px;
+  max-width:85%;
+  height:100%;
+  overflow-y:auto;
+  background:white;
+  z-index:50;
+  padding:22px;
+  transition:.25s;
+  box-shadow:var(--shadow);
 }
 .sidebar.open{right:0}
 .sidebar-head{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
 }
-.sidebar h2{color:var(--green)}
+.sidebar h2{color:var(--green);margin:0}
 .menu-item{
-display:block;
-width:100%;
-padding:13px;
-text-align:right;
-border:0;
-border-radius:10px;
-background:white;
-margin:4px 0;
-color:var(--text);
+  display:block;
+  width:100%;
+  padding:13px;
+  text-align:right;
+  border:0;
+  border-radius:10px;
+  background:white;
+  margin:4px 0;
+  color:var(--text);
 }
 .menu-item:hover{background:var(--light);color:var(--green)}
 .modal{
-display:none;
-position:fixed;
-inset:0;
-z-index:60;
-background:#0009;
-padding:15px;
-align-items:center;
-justify-content:center;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:#0009;
+  padding:15px;
+  align-items:center;
+  justify-content:center;
 }
 .modal.show{display:flex}
 .modal-content{
-background:white;
-width:100%;
-max-width:570px;
-max-height:90vh;
-overflow-y:auto;
-border-radius:20px;
-padding:23px;
+  background:white;
+  width:100%;
+  max-width:570px;
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:20px;
+  padding:23px;
 }
 .modal-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
 }
 .modal-head h2{margin:0;color:var(--green)}
 .close-btn{
-border:0;
-background:#f1f3f1;
-border-radius:10px;
-padding:8px 12px;
-font-size:18px;
+  border:0;
+  background:#f1f3f1;
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:18px;
 }
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
 .field input,.field textarea,.field select{
-width:100%;
-border:1px solid var(--border);
-background:#fcfdfc;
-border-radius:10px;
-padding:12px;
-outline:0;
+  width:100%;
+  border:1px solid var(--border);
+  background:#fcfdfc;
+  border-radius:10px;
+  padding:12px;
+  outline:0;
 }
 .field textarea{min-height:100px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}
 .note{font-size:12px;color:var(--muted);line-height:1.8}
 .full{width:100%}
-.detail-image{width:100%;max-height:260px;object-fit:cover;border-radius:13px}
-.detail-text{line-height:2;white-space:pre-wrap}
+.detail-image{width:100%;max-height:260px;object-fit:cover;border-radius:13px;margin-bottom:12px}
+.detail-text{line-height:2;white-space:pre-wrap;background:#f9fbf9;padding:12px;border-radius:10px;border:1px solid var(--border)}
 .admin-item{
-border:1px solid var(--border);
-border-radius:13px;
-padding:13px;
-margin:10px 0;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:13px;
+  margin:10px 0;
 }
 .admin-actions{display:flex;gap:8px;margin-top:10px}
 .approve{background:var(--green);color:white;border:0;padding:9px 13px;border-radius:8px}
 .reject{background:#fbeaea;color:var(--red);border:0;padding:9px 13px;border-radius:8px}
 .toast{
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-background:#193e30;
-color:white;
-padding:13px 20px;
-border-radius:12px;
-z-index:100;
-display:none;
-box-shadow:var(--shadow);
-text-align:center;
-max-width:90%;
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#193e30;
+  color:white;
+  padding:13px 20px;
+  border-radius:12px;
+  z-index:100;
+  display:none;
+  box-shadow:var(--shadow);
+  text-align:center;
+  max-width:90%;
 }
 .toast.show{display:block}
 @media(max-width:750px){
-.categories{grid-template-columns:repeat(3,1fr)}
-.recipes{grid-template-columns:repeat(2,1fr)}
-.hero{padding:30px 22px}
-.hero h1{font-size:27px}
-.hero-decoration{font-size:90px;left:5px}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .recipes{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:30px 22px}
+  .hero h1{font-size:27px}
+  .hero-decoration{font-size:90px;left:5px}
 }
 @media(max-width:480px){
-header{padding:0 13px}
-.brand{font-size:21px}
-.header-actions{gap:6px}
-.header-actions .primary-btn{padding:10px;font-size:12px}
-main{padding:18px 13px 45px}
-.categories{grid-template-columns:repeat(3,1fr);gap:8px}
-.category{padding:14px 5px}
-.category strong{font-size:12px}
-.recipes{grid-template-columns:1fr 1fr;gap:10px}
-.recipe-image{height:125px}
-.recipe-info{padding:10px}
-.recipe-info h3{font-size:14px}
-.recipe-info p{font-size:11px}
-.tag{font-size:10px}
+  header{padding:0 13px}
+  .brand{font-size:21px}
+  .header-actions{gap:6px}
+  .header-actions .primary-btn{padding:10px 12px;font-size:12px}
+  main{padding:18px 13px 45px}
+  .categories{grid-template-columns:repeat(3,1fr);gap:8px}
+  .category{padding:12px 5px}
+  .category strong{font-size:12px}
+  .recipes{grid-template-columns:1fr;gap:15px}
+  .recipe-image{height:175px}
 }
 </style>
 </head>
@@ -346,545 +445,760 @@ main{padding:18px 13px 45px}
 <body>
 
 <header>
-<button class="icon-btn" onclick="toggleMenu()" aria-label="فتح القائمة">☰</button>
-<a class="brand" href="#" onclick="showAll();return false">
-مطبخي
-<small>MATBAKHI</small>
-</a>
-<div class="header-actions">
-<button class="secondary-btn" onclick="showFavorites()">♡</button>
-<button class="primary-btn" onclick="openAddModal()">＋ أضف وصفة</button>
-</div>
+  <button class="icon-btn" onclick="toggleMenu()" aria-label="فتح القائمة">☰</button>
+  <a class="brand" href="#" onclick="showAll();return false">
+    كتشن
+    <small>KITCHEN</small>
+  </a>
+  <div class="header-actions">
+    <button class="secondary-btn" id="favHeaderBtn" onclick="showFavorites()" title="المفضلة">♡</button>
+    <button class="primary-btn" onclick="openAddModal()">＋ أضف وصفة</button>
+  </div>
 </header>
 
 <div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
 
 <aside class="sidebar" id="sidebar">
-<div class="sidebar-head">
-<h2>مطبخي 🍽️</h2>
-<button class="close-btn" onclick="toggleMenu(false)">✕</button>
-</div>
-<button class="menu-item" onclick="showAll()">🏠 الرئيسية</button>
-<button class="menu-item" onclick="filterCategory('الأكلات')">🍲 الأكلات</button>
-<button class="menu-item" onclick="filterCategory('المشروبات')">🥤 المشروبات</button>
-<button class="menu-item" onclick="filterCategory('الحلويات')">🍰 الحلويات</button>
-<button class="menu-item" onclick="filterCategory('المعجنات')">🥐 المعجنات</button>
-<button class="menu-item" onclick="filterCategory('الوجبات السريعة')">🍔 الوجبات السريعة</button>
-<button class="menu-item" onclick="filterCategory('السلطات')">🥗 السلطات</button>
-<button class="menu-item" onclick="filterCategory('رمضان')">🌙 رمضان</button>
-<button class="menu-item" onclick="showFavorites()">♡ المفضلة</button>
-<hr style="border:0;border-top:1px solid #eee;margin:18px 0">
-<button class="menu-item" onclick="openAddModal()">➕ أرسل وصفة</button>
-<button class="menu-item" onclick="openAdminLogin()">🔐 إدارة الموقع</button>
+  <div class="sidebar-head">
+    <h2>كتشن 🍽️</h2>
+    <button class="close-btn" onclick="toggleMenu(false)">✕</button>
+  </div>
+  <button class="menu-item" onclick="showAll()">🏠 الرئيسية</button>
+  <button class="menu-item" onclick="filterCategory('الأكلات')">🍲 الأكلات</button>
+  <button class="menu-item" onclick="filterCategory('المشروبات')">🥤 المشروبات</button>
+  <button class="menu-item" onclick="filterCategory('الحلويات')">🍰 الحلويات</button>
+  <button class="menu-item" onclick="filterCategory('المعجنات')">🥐 المعجنات</button>
+  <button class="menu-item" onclick="filterCategory('الوجبات السريعة')">🍔 الوجبات السريعة</button>
+  <button class="menu-item" onclick="filterCategory('السلطات')">🥗 السلطات</button>
+  <button class="menu-item" onclick="filterCategory('رمضان')">🌙 رمضان</button>
+  <button class="menu-item" onclick="showFavorites()">♡ المفضلة</button>
+  <hr style="border:0;border-top:1px solid #eee;margin:18px 0">
+  <button class="menu-item" onclick="openAddModal()">➕ أرسل وصفة</button>
+  <button class="menu-item" onclick="openAdminLogin()">🔐 إدارة الموقع</button>
 </aside>
 
-<main>
-<section class="hero">
-<div class="hero-decoration">🍲</div>
-<h1>كل شيء له طعم في مطبخي!</h1>
-<p>مكان يجمع الأكلات والمشروبات والحلويات والوصفات من الجميع. من ألذ طبخة إلى أبسط وجبة سريعة.</p>
-<button class="primary-btn" onclick="openAddModal()">شاركنا وصفتك ＋</button>
-<div class="search-box">
-<input id="searchInput" type="search" placeholder="ابحث عن أكلة أو مشروب..." oninput="renderRecipes()">
-</div>
-</section>
+<main id="kitchenRoot" data-mood="balanced">
+  <section class="hero">
+    <div class="hero-decoration">🍲</div>
+    <h1>كل شيء له طعم في كتشن!</h1>
+    <p>مكان يجمع الأكلات والمشروبات والحلويات والوصفات من الجميع. من ألذ طبخة إلى أبسط وجبة سريعة.</p>
+    <button class="primary-btn" onclick="openAddModal()">شاركنا وصفتك ＋</button>
+    <div class="mood-bar" role="group" aria-label="أوضاع التصفح">
+      <button type="button" class="mood-toggle" id="moodToggle" onclick="cycleMood()">🎛️ وضع التصفح</button>
+      <button type="button" class="mood-stop active" data-mood="balanced" onclick="setMood('balanced', false)">متوازن</button>
+      <button type="button" class="mood-stop" data-mood="quick" onclick="setMood('quick', false)">سريع</button>
+      <button type="button" class="mood-stop" data-mood="classic" onclick="setMood('classic', false)">كلاسيكي</button>
+      <button type="button" class="mood-stop" data-mood="light" onclick="setMood('light', false)">خفيف</button>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="ابحث عن أكلة، مكون، أو مشروب..." oninput="renderRecipes()">
+    </div>
+  </section>
 
-<div class="section-head">
-<h2>تصفح الأصناف</h2>
-<span>اختر ما تشتهي</span>
-</div>
+  <!-- قسم الشيف الذكي -->
+  <section class="ai-box">
+    <h2>🤖 الشيف الذكي — وش عندك في المطبخ؟</h2>
+    <p>اكتب المكونات الموجودة عندك (مثلاً: بيض، طماطم، جبن، توست) وراح أبتكر لك وصفة على السريع!</p>
+    <div class="ai-input-group">
+      <input type="text" id="aiIngredients" placeholder="اكتب المكونات هنا... (مثال: تونة، خبز، ليمون)">
+      <button class="primary-btn" onclick="generateAIRecipe()" id="aiBtn">✨ اقترح لي طبخة</button>
+    </div>
+    <div class="ai-result" id="aiResult"></div>
+  </section>
 
-<section class="categories" id="categories">
-<button class="category active" onclick="filterCategory('الكل',this)"><span class="emoji">🍽️</span><strong>الكل</strong></button>
-<button class="category" onclick="filterCategory('الأكلات',this)"><span class="emoji">🍲</span><strong>الأكلات</strong></button>
-<button class="category" onclick="filterCategory('المشروبات',this)"><span class="emoji">🥤</span><strong>المشروبات</strong></button>
-<button class="category" onclick="filterCategory('الحلويات',this)"><span class="emoji">🍰</span><strong>الحلويات</strong></button>
-<button class="category" onclick="filterCategory('المعجنات',this)"><span class="emoji">🥐</span><strong>المعجنات</strong></button>
-<button class="category" onclick="filterCategory('الوجبات السريعة',this)"><span class="emoji">🍔</span><strong>سريعة</strong></button>
-<button class="category" onclick="filterCategory('السلطات',this)"><span class="emoji">🥗</span><strong>السلطات</strong></button>
-<button class="category" onclick="filterCategory('رمضان',this)"><span class="emoji">🌙</span><strong>رمضان</strong></button>
-<button class="category" onclick="filterCategory('الفطور',this)"><span class="emoji">🍳</span><strong>الفطور</strong></button>
-<button class="category" onclick="filterCategory('أخرى',this)"><span class="emoji">✨</span><strong>أخرى</strong></button>
-</section>
+  <div class="section-head">
+    <h2>تصفح الأصناف</h2>
+    <span>اختر ما تشتهي</span>
+  </div>
 
-<div class="section-head">
-<h2 id="recipesTitle">أحدث الوصفات</h2>
-<span id="recipeCount"></span>
-</div>
+  <section class="categories" id="categories">
+    <button class="category active" data-cat="الكل" onclick="filterCategory('الكل',this)"><span class="emoji">🍽️</span><strong>الكل</strong></button>
+    <button class="category" data-cat="الأكلات" onclick="filterCategory('الأكلات',this)"><span class="emoji">🍲</span><strong>الأكلات</strong></button>
+    <button class="category" data-cat="المشروبات" onclick="filterCategory('المشروبات',this)"><span class="emoji">🥤</span><strong>المشروبات</strong></button>
+    <button class="category" data-cat="الحلويات" onclick="filterCategory('الحلويات',this)"><span class="emoji">🍰</span><strong>الحلويات</strong></button>
+    <button class="category" data-cat="المعجنات" onclick="filterCategory('المعجنات',this)"><span class="emoji">🥐</span><strong>المعجنات</strong></button>
+    <button class="category" data-cat="الوجبات السريعة" onclick="filterCategory('الوجبات السريعة',this)"><span class="emoji">🍔</span><strong>سريعة</strong></button>
+    <button class="category" data-cat="السلطات" onclick="filterCategory('السلطات',this)"><span class="emoji">🥗</span><strong>السلطات</strong></button>
+    <button class="category" data-cat="رمضان" onclick="filterCategory('رمضان',this)"><span class="emoji">🌙</span><strong>رمضان</strong></button>
+    <button class="category" data-cat="الفطور" onclick="filterCategory('الفطور',this)"><span class="emoji">🍳</span><strong>الفطور</strong></button>
+    <button class="category" data-cat="أخرى" onclick="filterCategory('أخرى',this)"><span class="emoji">✨</span><strong>أخرى</strong></button>
+  </section>
 
-<section class="recipes" id="recipes"></section>
+  <div class="section-head">
+    <h2 id="recipesTitle">أحدث الوصفات</h2>
+    <span id="recipeCount"></span>
+  </div>
 
-<section class="quick-box">
-<h2>🚨 جوعان ومستعجل؟</h2>
-<p>أحياناً ما يحتاج الموضوع وصفة من عشرين خطوة. هذه أفكار سريعة من الموجود في البيت.</p>
-<div class="quick-list">
-<button onclick="quickRecipe('إندومي')">🍜 إندومي</button>
-<button onclick="quickRecipe('بيض')">🍳 بيض</button>
-<button onclick="quickRecipe('ساندويتش جبن')">🥪 ساندويتش جبن</button>
-<button onclick="quickRecipe('زبادي')">🥣 زبادي</button>
-<button onclick="quickRecipe('سلطة سريعة')">🥗 سلطة سريعة</button>
-</div>
-</section>
+  <section class="recipes" id="recipes"></section>
 
-<div class="section-head">
-<h2>شاركنا من مطبخك</h2>
-</div>
-<p class="note">كل وصفة ترسلها تصل إلى إدارة الموقع للمراجعة. بعد الموافقة تظهر للجميع.</p>
-<button class="primary-btn" onclick="openAddModal()">إضافة وصفة جديدة ＋</button>
+  <section class="quick-box">
+    <h2>🚨 جوعان ومستعجل؟</h2>
+    <p>أحياناً ما يحتاج الموضوع وصفة من عشرين خطوة. اضغط على أي خيار لطريقة تحضير سريعة ولذيذة:</p>
+    <div class="quick-list">
+      <button onclick="quickRecipe('إندومي')">🍜 إندومي مطور</button>
+      <button onclick="quickRecipe('بيض')">🍳 شكشوكة سريعة</button>
+      <button onclick="quickRecipe('ساندويتش جبن')">🥪 توست مشوي</button>
+      <button onclick="quickRecipe('تونة')">🐟 حمسة تونة</button>
+      <button onclick="quickRecipe('سلطة سريعة')">🥗 سلطة سريعة</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>شاركنا من مطبخك</h2>
+  </div>
+  <p class="note">كل وصفة ترسلها تصل إلى إدارة الموقع للمراجعة. بعد الموافقة تظهر للجميع.</p>
+  <button class="primary-btn" onclick="openAddModal()">إضافة وصفة جديدة ＋</button>
 </main>
 
 <footer>
-<strong style="font-size:20px">مطبخي | MATBAKHI</strong><br>
-وصفات وأكلات ومشروبات تجمعنا.<br>
-<span>© 2026 مطبخي - جميع الحقوق محفوظة</span>
+  <strong style="font-size:20px">كتشن | KITCHEN</strong><br>
+  وصفات وأكلات ومشروبات تجمعنا.<br>
+  <span>© 2026 كتشن - جميع الحقوق محفوظة</span>
 </footer>
 
 <!-- نافذة إضافة وصفة -->
 <div class="modal" id="addModal">
-<div class="modal-content">
-<div class="modal-head">
-<h2>أرسل وصفتك 🍽️</h2>
-<button class="close-btn" onclick="closeModal('addModal')">✕</button>
-</div>
-<p class="note">شاركنا أي شيء يؤكل أو يُشرب. يمكنك ترك بعض الخانات فارغة، لكن يلزم إدخال معلومة واحدة على الأقل عن الوصفة.</p>
-<form id="recipeForm">
-<div class="field">
-<label>اسم الوصفة (اختياري)</label>
-<input id="recipeName" maxlength="80" placeholder="مثلاً: إندومي بالخضار">
-</div>
-<div class="field">
-<label>اسم صاحب الوصفة (اختياري)</label>
-<input id="authorName" maxlength="60" placeholder="يمكنك تركه فارغاً">
-</div>
-<div class="field">
-<label>التصنيف</label>
-<select id="recipeCategory">
-<option>الأكلات</option>
-<option>المشروبات</option>
-<option>الحلويات</option>
-<option>المعجنات</option>
-<option>الوجبات السريعة</option>
-<option>السلطات</option>
-<option>رمضان</option>
-<option>الفطور</option>
-<option>أخرى</option>
-</select>
-</div>
-<div class="field">
-<label>صورة الوصفة (اختياري)</label>
-<input id="recipeImage" type="file" accept="image/*">
-</div>
-<div class="field">
-<label>المكونات (اختياري)</label>
-<textarea id="recipeIngredients" placeholder="اكتب المكونات هنا..."></textarea>
-</div>
-<div class="field">
-<label>طريقة التحضير (اختياري)</label>
-<textarea id="recipeInstructions" placeholder="اكتب طريقة التحضير هنا..."></textarea>
-</div>
-<button type="submit" class="primary-btn full">إرسال للمراجعة</button>
-</form>
-</div>
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2>أرسل وصفتك 🍽️</h2>
+      <button class="close-btn" onclick="closeModal('addModal')">✕</button>
+    </div>
+    <p class="note">شاركنا أي شيء يؤكل أو يُشرب. يلزم إدخال معلومة واحدة على الأقل عن الوصفة.</p>
+    <form id="recipeForm">
+      <div class="field">
+        <label>اسم الوصفة</label>
+        <input id="recipeName" maxlength="80" placeholder="مثلاً: كبسة حاشي">
+      </div>
+      <div class="field">
+        <label>اسم صاحب الوصفة (اختياري)</label>
+        <input id="authorName" maxlength="60" placeholder="يمكنك تركه فارغاً">
+      </div>
+      <div class="field">
+        <label>التصنيف</label>
+        <select id="recipeCategory">
+          <option>الأكلات</option>
+          <option>المشروبات</option>
+          <option>الحلويات</option>
+          <option>المعجنات</option>
+          <option>الوجبات السريعة</option>
+          <option>السلطات</option>
+          <option>رمضان</option>
+          <option>الفطور</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>صورة الوصفة (اختياري)</label>
+        <input id="recipeImage" type="file" accept="image/*">
+      </div>
+      <div class="field">
+        <label>المكونات</label>
+        <textarea id="recipeIngredients" placeholder="اكتب المكونات هنا..."></textarea>
+      </div>
+      <div class="field">
+        <label>طريقة التحضير</label>
+        <textarea id="recipeInstructions" placeholder="اكتب طريقة التحضير هنا..."></textarea>
+      </div>
+      <button type="submit" class="primary-btn full">إرسال للمراجعة</button>
+    </form>
+  </div>
 </div>
 
 <!-- نافذة تفاصيل الوصفة -->
 <div class="modal" id="detailModal">
-<div class="modal-content">
-<div class="modal-head">
-<h2 id="detailTitle">تفاصيل الوصفة</h2>
-<button class="close-btn" onclick="closeModal('detailModal')">✕</button>
-</div>
-<div id="detailContent"></div>
-</div>
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2 id="detailTitle">تفاصيل الوصفة</h2>
+      <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
 </div>
 
 <!-- نافذة دخول المدير -->
 <div class="modal" id="loginModal">
-<div class="modal-content">
-<div class="modal-head">
-<h2>دخول الإدارة 🔐</h2>
-<button class="close-btn" onclick="closeModal('loginModal')">✕</button>
-</div>
-<div class="field">
-<label>كلمة المرور</label>
-<input type="password" id="adminPassword" placeholder="أدخل كلمة المرور">
-</div>
-<button class="primary-btn full" onclick="adminLogin()">دخول</button>
-<p class="note">لوحة الإدارة في هذه النسخة تجريبية محلية.</p>
-</div>
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2>دخول الإدارة 🔐</h2>
+      <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور">
+    </div>
+    <button class="primary-btn full" onclick="adminLogin()">دخول</button>
+    <p class="note">ملاحظة: الحفظ حالياً محلي في متصفحك. لربط الموقع بقاعدة بيانات سحابية للجميع، نحتاج تفعيل Firebase.</p>
+  </div>
 </div>
 
 <!-- لوحة الإدارة -->
 <div class="modal" id="adminModal">
-<div class="modal-content">
-<div class="modal-head">
-<h2>لوحة إدارة مطبخي</h2>
-<button class="close-btn" onclick="closeModal('adminModal')">✕</button>
-</div>
-<div id="adminContent"></div>
-</div>
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2>لوحة إدارة كتشن</h2>
+      <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+    </div>
+    <div id="adminContent"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "matbakhi_recipes_v1";
-const FAVORITES_KEY = "matbakhi_favorites_v1";
+const STORAGE_KEY = "kitchen_recipes_v2";
+const FAVORITES_KEY = "kitchen_favorites_v2";
+
+// ضع مفتاح Gemini API هنا مستقبلاً لتفعيل الذكاء الاصطناعي السحابي المباشر
+const GEMINI_API_KEY = "";
 
 const starterRecipes = [
-{
-id:"starter1",name:"كبسة دجاج",author:"مطبخي",
-category:"الأكلات",
-image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800",
-ingredients:"دجاج، أرز، بصل، طماطم، بهارات كبسة، زيت، ملح.",
-instructions:"1. حمّر البصل في الزيت.\n2. أضف الدجاج والبهارات والطماطم.\n3. أضف الماء واترك الدجاج حتى ينضج.\n4. أضف الأرز واتركه حتى يستوي.",
-approved:true
-},
-{
-id:"starter2",name:"عصير برتقال",author:"مطبخي",
-category:"المشروبات",
-image:"https://images.unsplash.com/photo-1613478223719-2ab802602423?w=800",
-ingredients:"برتقال طازج، ماء بارد، ثلج حسب الرغبة.",
-instructions:"اعصر البرتقال، وأضف الثلج وقدمه بارداً.",
-approved:true
-},
-{
-id:"starter3",name:"كيكة منزلية",author:"مطبخي",
-category:"الحلويات",
-image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
-ingredients:"دقيق، سكر، بيض، حليب، زيت، بيكنج باودر، فانيليا.",
-instructions:"اخلط المكونات جيداً، وضع الخليط في قالب، ثم اخبزه حتى ينضج.",
-approved:true
-},
-{
-id:"starter4",name:"إندومي سريع",author:"مطبخي",
-category:"الوجبات السريعة",
-image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800",
-ingredients:"كيس إندومي، ماء، والتوابل المرفقة.",
-instructions:"اغل الماء، أضف الإندومي واتبع تعليمات العبوة.",
-approved:true
-},
-{
-id:"starter5",name:"سلطة خضراء",author:"مطبخي",
-category:"السلطات",
-image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
-ingredients:"خس، خيار، طماطم، ليمون، زيت زيتون.",
-instructions:"قطّع الخضار واخلطها، ثم أضف الليمون وزيت الزيتون.",
-approved:true
-},
-{
-id:"starter6",name:"فطائر الجبن",author:"مطبخي",
-category:"المعجنات",
-image:"https://images.unsplash.com/photo-1608198093002-ad4e005484df?w=800",
-ingredients:"عجينة، جبن، حبة البركة.",
-instructions:"احشُ العجينة بالجبن، أغلقها واخبزها حتى تتحمر.",
-approved:true
-}
+  {
+    id:"starter1",name:"كبسة دجاج",author:"كتشن",
+    category:"الأكلات",
+    image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800",
+    ingredients:"دجاج، أرز بسمتي، بصل، طماطم، بهارات كبسة صحيحة ومطحونة، زيت، ملح.",
+    instructions:"1. حمّر البصل في الزيت حتى يذبل.\n2. أضف الدجاج والبهارات والطماطم وقلّبها جيداً.\n3. أضف الماء المغلي واترك الدجاج 25 دقيقة.\n4. أضف الأرز المنقوع واتركه على نار هادئة حتى ينضج.",
+    approved:true
+  },
+  {
+    id:"starter2",name:"عصير برتقال طازج",author:"كتشن",
+    category:"المشروبات",
+    image:"https://images.unsplash.com/photo-1613478223719-2ab802602423?w=800",
+    ingredients:"برتقال طازج، ماء بارد، مكعبات ثلج، رشة نعناع.",
+    instructions:"1. اعصر البرتقال الطازج وصفّه.\n2. أضف مكعبات الثلج وقدمه بارداً فوراً.",
+    approved:true
+  },
+  {
+    id:"starter3",name:"كيكة منزلية هشة",author:"كتشن",
+    category:"الحلويات",
+    image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+    ingredients:"كوبين دقيق، كوب سكر، 3 بيضات، كوب حليب، نصف كوب زيت، ملعقة بيكنج باودر، فانيليا.",
+    instructions:"1. اخفق البيض والسكر والفانيليا جيداً.\n2. أضف الزيت والحليب تدريجياً.\n3. أضف الدقيق والبيكنج باودر واخلط برفق.\n4. اخبزها في فرن مسخن مسبقاً على حرارة 180 لمدة 35 دقيقة.",
+    approved:true
+  },
+  {
+    id:"starter4",name:"إندومي بالخضار والصوص",author:"كتشن",
+    category:"الوجبات السريعة",
+    image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800",
+    ingredients:"كيس إندومي، جزر مبشور، فلفل رومي، ملعقة صويا صوص، بهارات الإندومي.",
+    instructions:"1. اسلق الإندومي وصفيه من الماء.\n2. في مقلاة، شوّح الخضار دقيقة واحدة.\n3. أضف الإندومي والبهارات والصويا صوص وقلّبها دقيقتين.",
+    approved:true
+  },
+  {
+    id:"starter5",name:"سلطة خضراء بالليمون",author:"كتشن",
+    category:"السلطات",
+    image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
+    ingredients:"خس، خيار، طماطم، عصير ليمونة، زيت زيتون، رشة ملح وسماق.",
+    instructions:"1. قطّع الخضار مكعبات متوسطة.\n2. اخلط الليمون وزيت الزيتون والملح وأضفها قبل التقديم مباشرة.",
+    approved:true
+  },
+  {
+    id:"starter6",name:"فطائر الجبن والزعتر",author:"كتشن",
+    category:"المعجنات",
+    image:"https://images.unsplash.com/photo-1608198093002-ad4e005484df?w=800",
+    ingredients:"عجينة فطائر جاهزة أو منزلية، جبن أبيض أو موزاريلا، حبة البركة، زعتر.",
+    instructions:"1. افرد العجينة واحشها بالجبن.\n2. أغلق الأطراف وادهن الوجه بالحليب ورش حبة البركة.\n3. اخبزها حتى تتحمر من الأسفل والأعلى.",
+    approved:true
+  }
 ];
 
 let recipes = loadRecipes();
 let favorites = loadFavorites();
 let currentCategory = "الكل";
 let favoritesOnly = false;
+let lastGeneratedAIRecipe = null;
+
+// إعداد التنقل بالكيبورد بين أوضاع التصفح
+const root = document.getElementById("kitchenRoot");
+const toggle = document.getElementById("moodToggle");
+const stops = Array.from(document.querySelectorAll(".mood-stop"));
+const moods = stops.map(el => el.dataset.mood);
+
+function setMood(mood, announce = false){
+  if(!moods.includes(mood)) return;
+  root.dataset.mood = mood;
+  stops.forEach(el => el.classList.toggle("active", el.dataset.mood === mood));
+
+  if(mood === "quick"){
+    filterCategory("الوجبات السريعة");
+  } else if(mood === "classic"){
+    filterCategory("الأكلات");
+  } else if(mood === "light"){
+    filterCategory("السلطات");
+  } else {
+    filterCategory("الكل");
+  }
+  if(announce) notify("وضع التصفح: " + mood);
+}
+
+function cycleMood(){
+  const i = moods.indexOf(root.dataset.mood);
+  const next = ((i === -1 ? 0 : i) + 1) % moods.length;
+  setMood(moods[next], true);
+  stops[next]?.focus();
+}
+
+toggle.addEventListener("keydown", (e) => {
+  const i = moods.indexOf(root.dataset.mood);
+  const currentIndex = i === -1 ? 0 : i;
+
+  let next = {
+    ArrowRight: currentIndex + 1,
+    ArrowDown: currentIndex + 1,
+    ArrowLeft: currentIndex - 1,
+    ArrowUp: currentIndex - 1,
+    Home: 0,
+    End: moods.length - 1
+  }[e.key];
+
+  if (next === undefined) return;
+  e.preventDefault();
+  next = (next + moods.length) % moods.length;
+  setMood(moods[next], true);
+  stops[next]?.focus();
+});
 
 function loadRecipes(){
-try{
-const saved = localStorage.getItem(STORAGE_KEY);
-if(saved) return JSON.parse(saved);
-}catch(e){}
-localStorage.setItem(STORAGE_KEY,JSON.stringify(starterRecipes));
-return [...starterRecipes];
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved) return JSON.parse(saved);
+  }catch(e){}
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(starterRecipes));
+  return [...starterRecipes];
 }
 
 function loadFavorites(){
-try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || []}
-catch(e){return []}
+  try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || []}
+  catch(e){return []}
 }
 
 function saveRecipes(){
-try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(recipes));
-}catch(e){
-notify("تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.");
-}
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(recipes));
+  }catch(e){
+    notify("تعذر الحفظ. مساحة المتصفح ممتلئة، جرب بدون صورة أو بصورة أصغر.");
+  }
 }
 
 function saveFavorites(){
-localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));
+  localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));
 }
 
 function notify(message){
-const toast=document.getElementById("toast");
-toast.textContent=message;
-toast.classList.add("show");
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3200);
 }
 
 function toggleMenu(force){
-const sidebar=document.getElementById("sidebar");
-const overlay=document.getElementById("overlay");
-const open=typeof force==="boolean"?force:!sidebar.classList.contains("open");
-sidebar.classList.toggle("open",open);
-overlay.classList.toggle("show",open);
+  const sidebar=document.getElementById("sidebar");
+  const overlay=document.getElementById("overlay");
+  const open=typeof force==="boolean"?force:!sidebar.classList.contains("open");
+  sidebar.classList.toggle("open",open);
+  overlay.classList.toggle("show",open);
 }
 
 function closeModal(id){
-document.getElementById(id).classList.remove("show");
+  document.getElementById(id).classList.remove("show");
 }
 
 function openModal(id){
-document.getElementById(id).classList.add("show");
+  document.getElementById(id).classList.add("show");
 }
 
-function filterCategory(category,button){
-currentCategory=category;
-favoritesOnly=false;
-document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
-if(button) button.classList.add("active");
-document.getElementById("recipesTitle").textContent=
-category==="الكل"?"أحدث الوصفات":category;
-toggleMenu(false);
-renderRecipes();
+function updateActiveUI(){
+  document.querySelectorAll(".category").forEach(btn=>{
+    btn.classList.toggle("active", !favoritesOnly && btn.dataset.cat === currentCategory);
+  });
+  const favBtn = document.getElementById("favHeaderBtn");
+  favBtn.classList.toggle("active-fav", favoritesOnly);
+  favBtn.textContent = favoritesOnly ? "♥" : "♡";
+}
+
+function filterCategory(category, button){
+  currentCategory=category;
+  favoritesOnly=false;
+  updateActiveUI();
+  document.getElementById("recipesTitle").textContent = category==="الكل"?"أحدث الوصفات":category;
+  toggleMenu(false);
+  renderRecipes();
 }
 
 function showAll(){
-currentCategory="الكل";
-favoritesOnly=false;
-document.getElementById("searchInput").value="";
-document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
-document.querySelector(".category").classList.add("active");
-document.getElementById("recipesTitle").textContent="أحدث الوصفات";
-toggleMenu(false);
-renderRecipes();
+  currentCategory="الكل";
+  favoritesOnly=false;
+  document.getElementById("searchInput").value="";
+  updateActiveUI();
+  document.getElementById("recipesTitle").textContent="أحدث الوصفات";
+  toggleMenu(false);
+  renderRecipes();
 }
 
 function showFavorites(){
-favoritesOnly=true;
-currentCategory="الكل";
-document.getElementById("recipesTitle").textContent="وصفاتي المفضلة";
-toggleMenu(false);
-renderRecipes();
+  favoritesOnly = !favoritesOnly;
+  if(favoritesOnly){
+    document.getElementById("recipesTitle").textContent="وصفاتي المفضلة ♥";
+  }else{
+    document.getElementById("recipesTitle").textContent = currentCategory==="الكل"?"أحدث الوصفات":currentCategory;
+  }
+  updateActiveUI();
+  toggleMenu(false);
+  renderRecipes();
 }
 
 function renderRecipes(){
-const container=document.getElementById("recipes");
-const search=document.getElementById("searchInput").value.trim().toLowerCase();
+  const container=document.getElementById("recipes");
+  const search=document.getElementById("searchInput").value.trim().toLowerCase();
 
-let list=recipes.filter(r=>r.approved===true);
+  let list=recipes.filter(r=>r.approved===true);
 
-if(currentCategory!"الكل"){
-list=list.filter(r=>r.category=currentCategory);
-}
-if(favoritesOnly){
-list=list.filter(r=>favorites.includes(r.id));
-}
-if(search){
-list=list.filter(r=>
-(r.name||"").toLowerCase().includes(search) ||
-(r.category||"").toLowerCase().includes(search) ||
-(r.ingredients||"").toLowerCase().includes(search)
-);
-}
+  if(favoritesOnly){
+    list=list.filter(r=>favorites.includes(r.id));
+  } else if(currentCategory!=="الكل"){
+    list=list.filter(r=>r.category===currentCategory);
+  }
 
-list=list.slice().reverse();
-document.getElementById("recipeCount").textContent=list.length+" وصفة";
+  if(search){
+    list=list.filter(r=>
+      (r.name||"").toLowerCase().includes(search) ||
+      (r.category||"").toLowerCase().includes(search) ||
+      (r.ingredients||"").toLowerCase().includes(search)
+    );
+  }
 
-if(!list.length){
-container.innerHTML='<div class="empty">لا توجد وصفات هنا حالياً 🍽️</div>';
-return;
-}
+  list=list.slice().reverse();
+  document.getElementById("recipeCount").textContent=list.length+" وصفة";
 
-container.innerHTML=list.map(r=>{
-const safeName=escapeHTML(r.name||"وصفة بدون اسم");
-const safeCategory=escapeHTML(r.category||"أخرى");
-const image=r.image?escapeHTML(r.image):"";
-const saved=favorites.includes(r.id);
+  if(!list.length){
+    container.innerHTML=`<div class="empty">${favoritesOnly ? "ما أضفت أي وصفة للمفضلة للحين ♡" : "لا توجد وصفات مطابقة لبحثك 🍽️"}</div>`;
+    return;
+  }
 
-return &lt;article class="recipe-card"&gt; ${image
-? <img class="recipe-image" src="${image}" alt="latex
-{safeName}" onerror="this.style.display='none'">` : `<div class="recipe-image" style="display:grid;place-items:center;font-size:55px"&gt;🍽️&lt;/div>` } &lt;div class="recipe-info"&gt; &lt;h3&gt;
+  container.innerHTML=list.map(r=>{
+    const safeName=escapeHTML(r.name||"وصفة بدون اسم");
+    const safeCategory=escapeHTML(r.category||"أخرى");
+    const image=r.image?escapeHTML(r.image):"";
+    const saved=favorites.includes(r.id);
 
-{safeName}</h3>
-<p>{safeCategory}</span>
-<div>
-<button class="heart {r.id}')" title="المفضلة">{r.id}')">التفاصيل</button>
-</div>
-</div>
-</div>
-</article>`;
-}).join("");
+    return `
+      <article class="recipe-card">
+        ${image
+          ? `<img class="recipe-image" src="${image}" alt="${safeName}" onerror="this.outerHTML='<div class=\\'recipe-image\\' style=\\'display:grid;place-items:center;font-size:55px\\'>🍽️</div>'">`
+          : `<div class="recipe-image" style="display:grid;place-items:center;font-size:55px">🍽️</div>`
+        }
+        <div class="recipe-info">
+          <h3>${safeName}</h3>
+          <p>${escapeHTML(r.ingredients||"وصفة مميزة من كتشن")}</p>
+          <div class="recipe-meta">
+            <span class="tag">${safeCategory}</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button class="heart ${saved?"saved":""}" onclick="toggleFavorite('${r.id}')" title="المفضلة">${saved?"♥":"♡"}</button>
+              <button class="secondary-btn" style="padding:6px 11px;font-size:12px" onclick="showDetails('${r.id}')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
 }
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&","<":"<",">":">",'"':""","'":"'"
-}[char]));
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
 }
 
 function toggleFavorite(id){
-if(favorites.includes(id)){
-favorites=favorites.filter(x=>x!==id);
-notify("تمت إزالة الوصفة من المفضلة");
-}else{
-favorites.push(id);
-notify("تمت إضافة الوصفة للمفضلة ♥");
-}
-saveFavorites();
-renderRecipes();
+  if(favorites.includes(id)){
+    favorites=favorites.filter(x=>x!==id);
+    notify("تمت الإزالة من المفضلة");
+  }else{
+    favorites.push(id);
+    notify("تمت الإضافة للمفضلة ♥");
+  }
+  saveFavorites();
+  renderRecipes();
 }
 
 function showDetails(id){
-const r=recipes.find(x=>x.id===id);
-if(!r)return;
-document.getElementById("detailTitle").textContent=r.name||"وصفة بدون اسم";
-document.getElementById("detailContent").innerHTML=${r.image?<img class="detail-image" src="${escapeHTML(r.image)}" alt="">:""} &lt;p&gt;&lt;span class="tag"&gt;${escapeHTML(r.category||"أخرى")}</span></p>
-<p class="note">بواسطة: ${escapeHTML(r.author||"بدون اسم")}&lt;/p&gt; &lt;h3&gt;المكونات&lt;/h3&gt; &lt;div class="detail-text"&gt;${escapeHTML(r.ingredients||"لم تتم إضافة المكونات.")}</div>
-<h3>طريقة التحضير</h3>
-<div class="detail-text">${escapeHTML(r.instructions||"لم تتم إضافة طريقة التحضير.")}&lt;/div&gt;;
-openModal("detailModal");
+  const r=recipes.find(x=>x.id===id);
+  if(!r)return;
+  document.getElementById("detailTitle").textContent=r.name||"وصفة بدون اسم";
+  document.getElementById("detailContent").innerHTML=`
+    ${r.image?`<img class="detail-image" src="${escapeHTML(r.image)}" alt="">`:""}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="tag">${escapeHTML(r.category||"أخرى")}</span>
+      <span class="note">بواسطة: ${escapeHTML(r.author||"كتشن")}</span>
+    </div>
+    <h3 style="margin-bottom:6px">المكونات:</h3>
+    <div class="detail-text">${escapeHTML(r.ingredients||"لم تتم إضافة المكونات.")}</div>
+    <h3 style="margin-bottom:6px">طريقة التحضير:</h3>
+    <div class="detail-text">${escapeHTML(r.instructions||"لم تتم إضافة طريقة التحضير.")}</div>
+  `;
+  openModal("detailModal");
+}
+
+async function generateAIRecipe(){
+  const input = document.getElementById("aiIngredients").value.trim();
+  const btn = document.getElementById("aiBtn");
+
+  if(!input){
+    notify("اكتب مكون واحد على الأقل عشان أبتكر لك طبخة!");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "⏳ جاري التفكير...";
+
+  if(GEMINI_API_KEY){
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `أنت شيف سعودي ماهر. ابتكر وصفة سهلة ولذيذة باستخدام هذه المكونات فقط (مع بهارات أساسية): ${input}. أعطني: اسم الوصفة، المكونات، وخطوات التحضير بشكل مختصر ومرتب.` }] }]
+        })
+      });
+      const data = await response.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "تعذر توليد الوصفة.";
+      displayAIResult("وصفة مقترحة من الشيف الذكي", input, text);
+      btn.disabled = false;
+      btn.textContent = "✨ اقترح لي طبخة";
+      return;
+    } catch(e) {}
+  }
+
+  setTimeout(()=>{
+    const recipe = buildSmartLocalRecipe(input);
+    displayAIResult(recipe.name, recipe.ingredients, recipe.instructions);
+    btn.disabled = false;
+    btn.textContent = "✨ اقترح لي طبخة";
+  }, 500);
+}
+
+function buildSmartLocalRecipe(rawInput){
+  const text = rawInput.toLowerCase();
+  if(text.includes("بيض") && (text.includes("طماط") || text.includes("طماطم"))){
+    return {
+      name: "شكشوكة سريعة بالبهارات",
+      ingredients: rawInput + "، زيت زيتون أو سمن، ملح، فلفل أسود، رشة كمون.",
+      instructions: "1. سخّن الزيت في مقلاة وأضف الطماطم المقطعة واتركها تتسبك 4 دقائق.\n2. تبّلها بالملح والكمون والفلفل الأسود.\n3. اكسر البيض فوقها وحرّكه برفق أو اتركه عيون حسب رغبتك حتى ينضج."
+    };
+  }
+  if(text.includes("تونة") || text.includes("تونه")){
+    return {
+      name: "حمسة تونة سريعة",
+      ingredients: rawInput + "، عصير ليمون، فلفل أسود، قليل من الزيت.",
+      instructions: "1. صفّ التونة من الزيت.\n2. في مقلاة ساخنة، شوّح المكونات الإضافية (بصل/طماطم إن وجدت) ثم أضف التونة.\n3. أضف البهارات وعصرة الليمون قبل التقديم مباشرة."
+    };
+  }
+  if(text.includes("دجاج") && (text.includes("رز") || text.includes("أرز"))){
+    return {
+      name: "مقلوبة أو كبسة سريعة في قدر واحد",
+      ingredients: rawInput + "، بهارات مشكلة، ملح، ماء مغلي.",
+      instructions: "1. حمّر الدجاج مع البهارات في القدر لمدة 5 دقائق.\n2. أضف باقي المكونات والماء المغلي واتركها 20 دقيقة.\n3. أضف الأرز المغسول وهدّئ النار حتى يتشرب الماء وينضج."
+    };
+  }
+  if(text.includes("جبن") && (text.includes("خبز") || text.includes("توست"))){
+    return {
+      name: "ساندويتش جبن محمّص مقرمش",
+      ingredients: rawInput + "، مسحة زبدة أو زيت زيتون، رشة زعتر.",
+      instructions: "1. احشُ الخبز بالجبن وباقي المكونات المتوفرة.\n2. ادهن الخبز من الخارج بمسحة خفيفة وحمّصه في مقلاة أو حماصة حتى يذوب الجبن ويصبح ذهبياً."
+    };
+  }
+  return {
+    name: "خلطة الشيف السريعة (" + rawInput.split(" ").slice(0,2).join(" ") + ")",
+    ingredients: rawInput + "، ملح، فلفل أسود، زيت للطبخ.",
+    instructions: "1. قطّع المكونات المتوفرة لديك إلى قطع متساوية.\n2. في مقلاة أو قدر مناسب، سخّن قليل من الزيت وابدأ بالمكونات التي تحتاج وقت أطول للنضج.\n3. أضف باقي المكونات والملح والفلفل الأسود وقلّبها على نار متوسطة حتى تتجانس وتنضج."
+  };
+}
+
+function displayAIResult(name, ingredients, instructions){
+  lastGeneratedAIRecipe = { name, ingredients, instructions };
+  const resultBox = document.getElementById("aiResult");
+  resultBox.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong style="color:var(--green);font-size:17px">👨‍🍳 ${escapeHTML(name)}</strong>
+      <button class="secondary-btn" style="padding:6px 12px;font-size:12px" onclick="saveAIRecipeToSite()">＋ احفظها في كتشن</button>
+    </div>
+    <p style="font-size:13px;margin:5px 0"><strong>المكونات:</strong> ${escapeHTML(ingredients)}</p>
+    <div class="detail-text" style="font-size:13px;margin-top:8px">${escapeHTML(instructions)}</div>
+  `;
+  resultBox.classList.add("show");
+}
+
+function saveAIRecipeToSite(){
+  if(!lastGeneratedAIRecipe) return;
+  const newRec = {
+    id: "ai_" + Date.now(),
+    name: lastGeneratedAIRecipe.name,
+    author: "الشيف الذكي 🤖",
+    category: "الوجبات السريعة",
+    image: "",
+    ingredients: lastGeneratedAIRecipe.ingredients,
+    instructions: lastGeneratedAIRecipe.instructions,
+    approved: true
+  };
+  recipes.push(newRec);
+  saveRecipes();
+  renderRecipes();
+  notify("تمت إضافة وصفة الشيف الذكي إلى قائمة الوصفات!");
 }
 
 function openAddModal(){
-document.getElementById("recipeForm").reset();
-openModal("addModal");
-toggleMenu(false);
+  document.getElementById("recipeForm").reset();
+  openModal("addModal");
+  toggleMenu(false);
+}
+
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const MAX_WIDTH = 700;
+        const scale = Math.min(1, MAX_WIDTH / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.75));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 
 document.getElementById("recipeForm").addEventListener("submit",async function(event){
-event.preventDefault();
+  event.preventDefault();
 
-const name=document.getElementById("recipeName").value.trim();
-const author=document.getElementById("authorName").value.trim();
-const category=document.getElementById("recipeCategory").value;
-const ingredients=document.getElementById("recipeIngredients").value.trim();
-const instructions=document.getElementById("recipeInstructions").value.trim();
-const file=document.getElementById("recipeImage").files[0];
+  const name=document.getElementById("recipeName").value.trim();
+  const author=document.getElementById("authorName").value.trim();
+  const category=document.getElementById("recipeCategory").value;
+  const ingredients=document.getElementById("recipeIngredients").value.trim();
+  const instructions=document.getElementById("recipeInstructions").value.trim();
+  const file=document.getElementById("recipeImage").files[0];
 
-if(!name&&!ingredients&&!instructions&&!file){
-notify("أدخل معلومة واحدة على الأقل عن الوصفة.");
-return;
-}
+  if(!name&&!ingredients&&!instructions&&!file){
+    notify("أدخل معلومة واحدة على الأقل عن الوصفة.");
+    return;
+  }
 
-if(file && !file.type.startsWith("image/")){
-notify("الملف المختار ليس صورة.");
-return;
-}
+  if(file && !file.type.startsWith("image/")){
+    notify("الملف المختار ليس صورة.");
+    return;
+  }
 
-if(file && file.size>210241024){
-notify("حجم الصورة أكبر من 2 ميجابايت.");
-return;
-}
+  let image="";
+  if(file){
+    try{image=await compressImage(file)}
+    catch(e){notify("تعذرت معالجة الصورة.");return}
+  }
 
-let image="";
-if(file){
-try{image=await readFile(file)}
-catch(e){notify("تعذرت قراءة الصورة.");return}
-}
+  const recipe={
+    id:"recipe_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),
+    name:name||"وصفة بدون اسم",
+    author:author||"زائر",
+    category,
+    image,
+    ingredients,
+    instructions,
+    approved:false
+  };
 
-const recipe={
-id:"recipe_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),
-name:name||"وصفة بدون اسم",
-author:author||"زائر",
-category,
-image,
-ingredients,
-instructions,
-approved:false
-};
-
-recipes.push(recipe);
-saveRecipes();
-closeModal("addModal");
-this.reset();
-notify("وصلت وصفتك! ستظهر بعد موافقة الإدارة.");
+  recipes.push(recipe);
+  saveRecipes();
+  closeModal("addModal");
+  this.reset();
+  notify("وصلت وصفتك! ادخل لوحة الإدارة للموافقة عليها.");
 });
-
-function readFile(file){
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=reject;
-reader.readAsDataURL(file);
-});
-}
 
 function quickRecipe(name){
-const ideas={
-"إندومي":"اغل الماء، أضف الإندومي والتوابل واتبع تعليمات العبوة.",
-"بيض":"اخفق البيض مع رشة ملح، ثم اطهه في مقلاة مع قليل من الزيت.",
-"ساندويتش جبن":"ضع الجبن داخل الخبز وأضف ما تحب من الخضار.",
-"زبادي":"قدّم الزبادي بارداً، ويمكن إضافة الفاكهة أو العسل.",
-"سلطة سريعة":"قطّع الخضار المتوفرة وأضف الليمون وزيت الزيتون."
-};
-document.getElementById("detailTitle").textContent=name;
-document.getElementById("detailContent").innerHTML=&lt;div style="font-size:55px;text-align:center"&gt;🍽️&lt;/div&gt; &lt;h3&gt;فكرة سريعة&lt;/h3&gt; &lt;p class="detail-text"&gt;${escapeHTML(ideas[name])}</p>
-<p class="note">هذه فكرة مختصرة، ويمكنك تعديلها حسب المكونات المتوفرة لديك.</p>
-`;
-openModal("detailModal");
+  const ideas={
+    "إندومي":"1. اسلق الإندومي في ماء مغلي لمدة 3 دقائق.\n2. صفّ نصف كمية الماء، وأضف البهارات مع ملعقة صغيرة جبن سائل أو صويا صوص لطعم أغنى.\n3. قلّبها جيداً وقدمها ساخنة.",
+    "بيض":"1. قطّع طماطم وبصل صغير وشوّحها في مقلاة مع قليل من الزيت.\n2. أضف رشة ملح وفلفل أسود وكمون.\n3. اكسر البيض فوق الخليط وغطّ المقلاة دقيقتين حتى ينضج.",
+    "ساندويتش جبن":"1. ضع شرائح الجبن داخل شريحتين توست (يمكنك إضافة طماطم أو زيتون).\n2. ادهن التوست من الخارج بمسحة خفيفة من الزبدة.\n3. حمّصه في المقلاة على الوجهين حتى يذوب الجبن ويتقرمش الخبز.",
+    "تونة":"1. صفّ علبة التونة من الزيت.\n2. أضف لها عصير نصف ليمونة، رشة فلفل أسود، وملعقة مايونيز أو طحينة.\n3. اهرسها بالشوكة وقدمها مع الخبز.",
+    "سلطة سريعة":"1. قطّع خيار وطماطم وخس مكعبات صغيرة.\n2. أضف رشة ملح، عصير ليمون، وملعقة زيت زيتون.\n3. اخلطها جيداً واستمتع بوجبة خفيفة ومنعشة."
+  };
+  document.getElementById("detailTitle").textContent=name;
+  document.getElementById("detailContent").innerHTML=`
+    <div style="font-size:50px;text-align:center;margin-bottom:10px">⚡</div>
+    <h3>طريقة التحضير السريعة:</h3>
+    <div class="detail-text">${escapeHTML(ideas[name])}</div>
+  `;
+  openModal("detailModal");
 }
 
 function openAdminLogin(){
-toggleMenu(false);
-document.getElementById("adminPassword").value="";
-openModal("loginModal");
+  toggleMenu(false);
+  document.getElementById("adminPassword").value="";
+  openModal("loginModal");
 }
 
 function adminLogin(){
-const password=document.getElementById("adminPassword").value;
-
-// كلمة المرور التجريبية فقط. لا تستخدم هذا الأسلوب في موقع منشور.
-if(password==="Matbakhi2026"){
-closeModal("loginModal");
-renderAdmin();
-openModal("adminModal");
-}else{
-notify("كلمة المرور غير صحيحة.");
-}
+  const password=document.getElementById("adminPassword").value;
+  if(password==="Matbakhi2026"){
+    closeModal("loginModal");
+    renderAdmin();
+    openModal("adminModal");
+  }else{
+    notify("كلمة المرور غير صحيحة.");
+  }
 }
 
 function renderAdmin(){
-const container=document.getElementById("adminContent");
-const pending=recipes.filter(r=>r.approved===false);
+  const container=document.getElementById("adminContent");
+  const pending=recipes.filter(r=>r.approved===false);
 
-if(!pending.length){
-container.innerHTML="<div class='empty'>لا توجد وصفات بانتظار المراجعة.</div>";
-return;
-}
+  if(!pending.length){
+    container.innerHTML="<div class='empty'>لا توجد وصفات بانتظار المراجعة حالياً.</div>";
+    return;
+  }
 
-container.innerHTML=pending.map(r=>&lt;div class="admin-item"&gt; &lt;strong&gt;${escapeHTML(r.name||"وصفة بدون اسم")}</strong>
-<p class="note">التصنيف: {escapeHTML(r.author||"زائر")}</p>
-latex
-{r.image?`<img src="
-
-{escapeHTML(r.image)}" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px">:""} &lt;p&gt;${escapeHTML(r.ingredients||"لا توجد مكونات مضافة.")}</p>
-<p>${escapeHTML(r.instructions||"لا توجد طريقة تحضير مضافة.")}&lt;/p&gt; &lt;div class="admin-actions"&gt; &lt;button class="approve" onclick="approveRecipe('${r.id}')">موافقة ونشر</button>
-<button class="reject" onclick="rejectRecipe('${r.id}')"&gt;رفض وحذف&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;).join("");
+  container.innerHTML=pending.map(r=>`
+    <div class="admin-item">
+      <strong>${escapeHTML(r.name||"وصفة بدون اسم")}</strong>
+      <p class="note">التصنيف: ${escapeHTML(r.category)} | المرسل: ${escapeHTML(r.author||"زائر")}</p>
+      ${r.image?`<img src="${escapeHTML(r.image)}" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0">`:""}
+      <p style="font-size:13px">${escapeHTML(r.ingredients||"لا توجد مكونات.")}</p>
+      <p style="font-size:13px">${escapeHTML(r.instructions||"لا توجد طريقة تحضير.")}</p>
+      <div class="admin-actions">
+        <button class="approve" onclick="approveRecipe('${r.id}')">✓ موافقة ونشر</button>
+        <button class="reject" onclick="rejectRecipe('${r.id}')">✕ رفض وحذف</button>
+      </div>
+    </div>
+  `).join("");
 }
 
 function approveRecipe(id){
-const r=recipes.find(x=>x.id===id);
-if(!r)return;
-r.approved=true;
-saveRecipes();
-renderAdmin();
-renderRecipes();
-notify("تمت الموافقة على الوصفة.");
+  const r=recipes.find(x=>x.id===id);
+  if(!r)return;
+  r.approved=true;
+  saveRecipes();
+  renderAdmin();
+  renderRecipes();
+  notify("تمت الموافقة ونشر الوصفة!");
 }
 
 function rejectRecipe(id){
-if(!confirm("هل تريد حذف هذه الوصفة؟"))return;
-recipes=recipes.filter(x=>x.id!==id);
-saveRecipes();
-renderAdmin();
-notify("تم حذف الوصفة.");
+  if(!confirm("هل تريد حذف هذه الوصفة نهائياً؟"))return;
+  recipes=recipes.filter(x=>x.id!==id);
+  saveRecipes();
+  renderAdmin();
+  notify("تم حذف الوصفة.");
 }
 
-// إغلاق النوافذ عند الضغط على الخلفية
 document.querySelectorAll(".modal").forEach(modal=>{
-modal.addEventListener("click",event=>{
-if(event.target===modal) modal.classList.remove("show");
-});
+  modal.addEventListener("click",event=>{
+    if(event.target===modal) modal.classList.remove("show");
+  });
 });
 
 renderRecipes();
